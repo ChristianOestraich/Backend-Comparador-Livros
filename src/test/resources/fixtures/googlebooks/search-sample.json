@@ -1,0 +1,28 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 3,
+  "items": [
+    { "id": "vol-completo",
+      "volumeInfo": {
+        "title": "Sapiens",
+        "authors": ["Yuval Noah Harari"],
+        "publisher": "L&PM",
+        "publishedDate": "2015-03-01",
+        "industryIdentifiers": [
+          { "type": "ISBN_10", "identifier": "8525432180" },
+          { "type": "ISBN_13", "identifier": "9788525432186" }
+        ],
+        "language": "pt",
+        "imageLinks": { "thumbnail": "http://books.google.com/books/content?id=vol-completo&zoom=1" }
+      } },
+    { "id": "vol-sem-isbn",
+      "volumeInfo": {
+        "title": "Sapiens (HQ)",
+        "authors": ["Yuval Noah Harari", "David Vandermeulen"],
+        "publishedDate": "2020",
+        "industryIdentifiers": [ { "type": "OTHER", "identifier": "UOM:39015" } ],
+        "language": "en"
+      } },
+    { "id": "vol-sem-titulo", "volumeInfo": { "authors": ["Ninguém"] } }
+  ]
+}

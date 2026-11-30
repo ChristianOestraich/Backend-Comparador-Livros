@@ -4,12 +4,11 @@ import com.github.benmanes.caffeine.cache.Cache
 import com.github.benmanes.caffeine.cache.Caffeine
 import com.project.backendcomparadorlivros.adapter.inbound.web.RateLimitFilter
 import com.project.backendcomparadorlivros.adapter.outbound.gemini.NoOpAiService
+import com.project.backendcomparadorlivros.adapter.outbound.googlebooks.GoogleBooksCatalog
 import com.project.backendcomparadorlivros.application.FindOffersUseCase
+import com.project.backendcomparadorlivros.application.HeuristicMatcher
 import com.project.backendcomparadorlivros.application.SearchEditionsUseCase
 import com.project.backendcomparadorlivros.application.SearchResult
-import com.project.backendcomparadorlivros.application.HeuristicMatcher
-import com.project.backendcomparadorlivros.domain.model.Edition
-import com.project.backendcomparadorlivros.domain.model.NormalizedQuery
 import com.project.backendcomparadorlivros.domain.model.OffersResult
 import com.project.backendcomparadorlivros.domain.port.BookAiService
 import com.project.backendcomparadorlivros.domain.port.BookCatalog
@@ -18,6 +17,7 @@ import org.springframework.beans.factory.ObjectProvider
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.web.reactive.function.client.WebClient
 import java.time.Duration
 
 @Configuration
@@ -30,9 +30,11 @@ class AppConfig {
     @Bean
     fun bookAiService(): BookAiService = NoOpAiService()
 
-    // TEMPORÁRIO: substituído pelo GoogleBooksCatalog na Tarefa 8.
     @Bean
-    fun bookCatalog(): BookCatalog = UnconfiguredBookCatalog()
+    fun bookCatalog(
+        @Value("\${livros.googlebooks.base-url:https://www.googleapis.com/books/v1}") baseUrl: String,
+        @Value("\${GOOGLE_BOOKS_API_KEY:}") apiKey: String,
+    ): BookCatalog = GoogleBooksCatalog(WebClient.builder().baseUrl(baseUrl).build(), apiKey = apiKey)
 
     @Bean
     fun searchEditionsUseCase(catalog: BookCatalog, ai: BookAiService) =
@@ -57,10 +59,4 @@ class AppConfig {
 
     private fun <V : Any> cache(ttl: Duration): Cache<String, V> =
         Caffeine.newBuilder().expireAfterWrite(ttl).maximumSize(1_000).build()
-}
-
-/** Catálogo vazio até o adaptador do Google Books existir (Tarefa 8). */
-private class UnconfiguredBookCatalog : BookCatalog {
-    override suspend fun search(q: NormalizedQuery): List<Edition> = emptyList()
-    override suspend fun getEdition(volumeId: String): Edition? = null
 }

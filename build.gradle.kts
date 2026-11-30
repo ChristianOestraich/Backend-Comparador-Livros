@@ -25,6 +25,9 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
     implementation("com.github.ben-manes.caffeine:caffeine")
+    implementation("tools.jackson.module:jackson-module-kotlin")
+
+    runtimeOnly("io.netty:netty-resolver-dns-native-macos::osx-aarch_64")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")

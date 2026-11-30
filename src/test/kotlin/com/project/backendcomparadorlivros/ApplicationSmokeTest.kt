@@ -25,11 +25,8 @@ class ApplicationSmokeTest {
     }
 
     @Test
-    fun `busca responde 200 mesmo sem catalogo configurado`() {
-        client().get().uri("/api/books/search?q=sapiens").exchange()
-            .expectStatus().isOk
-            .expectBody()
-            .jsonPath("$.editions").isArray
-            .jsonPath("$.aiUsed").isEqualTo(false)
+    fun `busca invalida responde 400 sem chamar o catalogo`() {
+        client().get().uri("/api/books/search?q={q}", "   ").exchange()
+            .expectStatus().isBadRequest
     }
 }
